@@ -1,0 +1,418 @@
+{
+  "info": {
+    "name": "agrotis-test",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Collection de testes para a API REST do projeto Agroplay — Agrotis Agroinformática S/A.\n\nBase URL: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Produtor",
+      "item": [
+        {
+          "name": "Listar todos os produtores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtor",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor"]
+            },
+            "description": "Retorna a lista completa de produtores cadastrados com suas propriedades e laboratório vinculados."
+          }
+        },
+        {
+          "name": "Buscar produtor por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtor/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "1"]
+            },
+            "description": "Busca um produtor específico pelo seu ID. Retorna 404 caso não encontrado."
+          }
+        },
+        {
+          "name": "Buscar produtor por ID - Não encontrado (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtor/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "999"]
+            },
+            "description": "Testa o retorno 404 ao buscar um produtor com ID inexistente."
+          }
+        },
+        {
+          "name": "Criar produtor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Manoel da Silva Ribeiro\",\n  \"dataInicial\": \"2026-06-11T12:00:00Z\",\n  \"dataFinal\": \"2026-06-15T18:00:00Z\",\n  \"laboratorioId\": 1,\n  \"propriedadeIds\": [1, 2],\n  \"observacoes\": \"Iniciando testes de integração\",\n  \"faturamentoProducao\": 50000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtor",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor"]
+            },
+            "description": "Cria um novo produtor. Retorna 201 com o recurso criado."
+          }
+        },
+        {
+          "name": "Criar produtor - Dados inválidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"\",\n  \"laboratorioId\": null,\n  \"propriedadeIds\": null,\n  \"observacoes\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtor",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor"]
+            },
+            "description": "Testa a validação de campos obrigatórios. Retorna 400 com a lista de erros."
+          }
+        },
+        {
+          "name": "Criar produtor - Data final anterior à inicial (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produtor Teste\",\n  \"dataInicial\": \"2026-06-15T00:00:00Z\",\n  \"dataFinal\": \"2026-06-01T00:00:00Z\",\n  \"laboratorioId\": 1,\n  \"propriedadeIds\": [1],\n  \"observacoes\": \"Teste de validação de datas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtor",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor"]
+            },
+            "description": "Testa a validação de que a data final não pode ser anterior à data inicial. Retorna 400."
+          }
+        },
+        {
+          "name": "Atualizar produtor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Manoel da Silva Ribeiro Atualizado\",\n  \"dataInicial\": \"2026-07-01T08:00:00Z\",\n  \"dataFinal\": \"2026-07-31T18:00:00Z\",\n  \"laboratorioId\": 2,\n  \"propriedadeIds\": [1],\n  \"observacoes\": \"Cadastro atualizado com novos dados\",\n  \"faturamentoProducao\": 75000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtor/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "1"]
+            },
+            "description": "Atualiza todos os dados de um produtor existente. Retorna 200 com o recurso atualizado."
+          }
+        },
+        {
+          "name": "Atualizar produtor - Não encontrado (404)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Produtor Inexistente\",\n  \"laboratorioId\": 1,\n  \"propriedadeIds\": [1],\n  \"observacoes\": \"Teste 404\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/produtor/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "999"]
+            },
+            "description": "Testa o retorno 404 ao tentar atualizar um produtor inexistente."
+          }
+        },
+        {
+          "name": "Excluir produtor",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtor/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "2"]
+            },
+            "description": "Remove um produtor pelo ID. Retorna 204 sem corpo na resposta."
+          }
+        },
+        {
+          "name": "Excluir produtor - Não encontrado (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produtor/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["produtor", "999"]
+            },
+            "description": "Testa o retorno 404 ao tentar excluir um produtor inexistente."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Laboratório",
+      "item": [
+        {
+          "name": "Listar todos os laboratórios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio"]
+            },
+            "description": "Retorna a lista de laboratórios disponíveis para uso nos selects do formulário."
+          }
+        },
+        {
+          "name": "Agrupamento - Mínimo de produtores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "1",
+                  "description": "Quantidade mínima de produtores vinculados (obrigatório)"
+                }
+              ]
+            },
+            "description": "Retorna laboratórios com pelo menos 1 produtor vinculado. Nome em maiúsculo, quantidade de pessoas e valor de pagamento."
+          }
+        },
+        {
+          "name": "Agrupamento - Filtro por faixa de Data Inicial",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=1&dataInicialDe=2026-01-01T00:00:00Z&dataInicialAte=2026-12-31T23:59:59Z",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "1"
+                },
+                {
+                  "key": "dataInicialDe",
+                  "value": "2026-01-01T00:00:00Z",
+                  "description": "Início do intervalo da data inicial dos produtores"
+                },
+                {
+                  "key": "dataInicialAte",
+                  "value": "2026-12-31T23:59:59Z",
+                  "description": "Fim do intervalo da data inicial dos produtores"
+                }
+              ]
+            },
+            "description": "Filtra laboratórios cujos produtores têm data inicial dentro do intervalo informado. Ativa ordenação secundária por data inicial."
+          }
+        },
+        {
+          "name": "Agrupamento - Filtro por faixa de Data Final",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=1&dataFinalDe=2026-06-01T00:00:00Z&dataFinalAte=2026-12-31T23:59:59Z",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "1"
+                },
+                {
+                  "key": "dataFinalDe",
+                  "value": "2026-06-01T00:00:00Z",
+                  "description": "Início do intervalo da data final dos produtores"
+                },
+                {
+                  "key": "dataFinalAte",
+                  "value": "2026-12-31T23:59:59Z",
+                  "description": "Fim do intervalo da data final dos produtores"
+                }
+              ]
+            },
+            "description": "Filtra laboratórios cujos produtores têm data final dentro do intervalo informado."
+          }
+        },
+        {
+          "name": "Agrupamento - Filtro por Observações",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=1&observacoes=inicial",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "1"
+                },
+                {
+                  "key": "observacoes",
+                  "value": "inicial",
+                  "description": "Busca parcial (case-insensitive) no campo observações dos produtores"
+                }
+              ]
+            },
+            "description": "Filtra laboratórios cujos produtores têm o texto informado em qualquer parte do campo observações."
+          }
+        },
+        {
+          "name": "Agrupamento - Todos os filtros combinados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=1&dataInicialDe=2026-01-01T00:00:00Z&dataInicialAte=2026-12-31T23:59:59Z&dataFinalDe=2026-06-01T00:00:00Z&dataFinalAte=2026-12-31T23:59:59Z&observacoes=dados",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "1"
+                },
+                {
+                  "key": "dataInicialDe",
+                  "value": "2026-01-01T00:00:00Z"
+                },
+                {
+                  "key": "dataInicialAte",
+                  "value": "2026-12-31T23:59:59Z"
+                },
+                {
+                  "key": "dataFinalDe",
+                  "value": "2026-06-01T00:00:00Z"
+                },
+                {
+                  "key": "dataFinalAte",
+                  "value": "2026-12-31T23:59:59Z"
+                },
+                {
+                  "key": "observacoes",
+                  "value": "dados"
+                }
+              ]
+            },
+            "description": "Aplica todos os filtros disponíveis simultaneamente."
+          }
+        },
+        {
+          "name": "Agrupamento - Sem resultados (minProdutores alto)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/laboratorio/agrupamento?minProdutores=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["laboratorio", "agrupamento"],
+              "query": [
+                {
+                  "key": "minProdutores",
+                  "value": "999"
+                }
+              ]
+            },
+            "description": "Testa retorno de lista vazia quando nenhum laboratório possui a quantidade mínima de produtores."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Propriedade",
+      "item": [
+        {
+          "name": "Listar todas as propriedades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/propriedade",
+              "host": ["{{baseUrl}}"],
+              "path": ["propriedade"]
+            },
+            "description": "Retorna a lista de propriedades disponíveis para uso no multi-select do formulário."
+          }
+        }
+      ]
+    }
+  ]
+}
